@@ -3,82 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore cost, revenue, profit, marginal cost, average cost, and break-even quantities.">
-  <title>Cost & Profit Explorer · Engineering Economy Lab</title>
+  <meta name="description" content="Interactive modules for learning engineering economy, starting with costs, revenue, and break-even analysis.">
+  <title>Engineering Economy Lab</title>
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="./">Engineering Economy Lab</a>
-    <span class="module-tag">01 / Cost & profit</span>
+    <span class="module-tag">Interactive learning</span>
   </header>
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">Interactive lab</p>
-      <h1 id="page-title">What does it cost to make one more?</h1>
-      <p>Change the inputs to see how total cost, average cost, marginal cost, revenue, and profit respond. Find where the project breaks even and where profit is highest.</p>
-      <div class="model-equations" aria-label="Model equations">
-        <span><strong>Cost</strong> C(Q) = F + vQ + kQ²</span>
-        <span><strong>Revenue</strong> R(Q) = pQ</span>
-        <span><strong>Profit</strong> π(Q) = R(Q) − C(Q)</span>
-      </div>
+    <section class="intro home-hero" aria-labelledby="home-title">
+      <p class="eyebrow">Engineering Economy Lab</p>
+      <h1 id="home-title">Explore the decisions behind the numbers.</h1>
+      <p>A growing collection of interactive modules for engineering economy. Change assumptions, inspect the results, and connect each calculation to a decision.</p>
+      <a class="hero-link" href="modules/cost-revenue/">Start with Module 01 <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="workspace" aria-label="Cost and profit controls">
-      <div class="panel controls">
-        <div class="panel-heading"><span class="step">01</span><h2>Set the scenario</h2></div>
-        <div class="presets" aria-label="Example scenarios">
-          <button type="button" data-preset="linear" class="active">Linear cost</button>
-          <button type="button" data-preset="quadratic">Rising marginal cost</button>
-          <button type="button" data-preset="loss">No break-even</button>
+    <section class="module-list" aria-labelledby="modules-title">
+      <div class="section-heading">
+        <span class="step">01</span>
+        <div>
+          <h2 id="modules-title">Modules</h2>
+          <p>Start with the first topic; new modules will appear here as they are ready.</p>
         </div>
-        <form id="inputs" novalidate>
-          <label>Fixed cost <span>F · $</span><input name="fixed" type="number" min="0" step="any" value="1000" required></label>
-          <label>Variable cost per unit <span>v · $/unit</span><input name="variable" type="number" min="0" step="any" value="10" required></label>
-          <label>Cost curvature <span>k · $/unit²</span><input name="curvature" type="number" min="0" step="any" value="0" required></label>
-          <p class="field-note">Set k = 0 for a straight cost line. A positive k makes marginal cost rise with output.</p>
-          <label>Selling price per unit <span>p · $/unit</span><input name="price" type="number" min="0" step="any" value="20" required></label>
-          <label>Graph ends at <span>units</span><input name="limit" type="number" min="1" max="100000" step="1" value="300" required></label>
-          <label class="quantity-label" for="quantity">Quantity produced <strong id="quantity-label">100 units</strong></label>
-          <input id="quantity" name="quantity" type="range" min="0" max="300" step="1" value="100">
-          <p class="error" id="input-error" role="alert" hidden></p>
-        </form>
       </div>
-
-      <div class="panel results" aria-live="polite">
-        <div class="panel-heading"><span class="step">02</span><h2>Read the results</h2></div>
-        <div class="metrics">
-          <div class="metric"><span>Total cost</span><strong id="cost-value">—</strong></div>
-          <div class="metric"><span>Revenue</span><strong id="revenue-value">—</strong></div>
-          <div class="metric highlight"><span>Profit</span><strong id="profit-value">—</strong></div>
-          <div class="metric"><span>Average cost · AC</span><strong id="average-value">—</strong></div>
-          <div class="metric"><span>Marginal cost · MC</span><strong id="marginal-value">—</strong></div>
-          <div class="metric"><span>Marginal revenue · MR</span><strong id="mr-value">—</strong></div>
+      <a class="panel module-card" href="modules/cost-revenue/">
+        <div class="module-card-copy">
+          <span class="module-number">Module 01 · Explore now</span>
+          <h3>Understanding costs, revenue & break-even</h3>
+          <p>Build a cost model, compare it with revenue, and investigate average cost, marginal cost, profit, and break-even quantities.</p>
+          <span class="module-topics">Fixed & variable costs <span>·</span> Marginal & average cost <span>·</span> Break-even</span>
         </div>
-        <div class="finding"><span class="finding-label">Break-even quantity</span><strong id="break-even">—</strong><p id="break-even-note"></p></div>
-        <div class="finding"><span class="finding-label">Profit maximum</span><strong id="peak">—</strong><p id="peak-note"></p></div>
+        <span class="module-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="next-modules">
+        <span class="step">+</span>
+        <p><strong>More to come.</strong> This lab will grow one module at a time.</p>
       </div>
-    </section>
-
-    <section class="charts" aria-labelledby="charts-title">
-      <div class="section-heading"><span class="step">03</span><div><h2 id="charts-title">See the relationships</h2><p>Dashed lines mark break-even quantities; dots mark your selected quantity.</p></div></div>
-      <div class="chart-grid">
-        <figure class="panel"><figcaption><strong>Cost & revenue</strong><span><i class="swatch cost"></i> Cost <i class="swatch revenue"></i> Revenue</span></figcaption><div id="total-chart" class="chart" role="img"></div></figure>
-        <figure class="panel"><figcaption><strong>Average & marginal cost</strong><span><i class="swatch average"></i> Average <i class="swatch marginal"></i> Marginal</span></figcaption><div id="unit-chart" class="chart" role="img"></div></figure>
-        <figure class="panel profit-figure"><figcaption><strong>Profit across quantities</strong><span><i class="swatch profit"></i> Profit</span></figcaption><div id="profit-chart" class="chart" role="img"></div></figure>
-      </div>
-    </section>
-
-    <section class="learn panel" aria-labelledby="learn-title">
-      <div class="section-heading"><span class="step">04</span><h2 id="learn-title">Interpret the picture</h2></div>
-      <div class="learn-grid">
-        <div><h3>Average cost</h3><p>AC(Q) = C(Q)/Q = F/Q + v + kQ. It spreads fixed cost across the units produced. AC is undefined at Q = 0.</p></div>
-        <div><h3>Marginal cost</h3><p>MC(Q) = dC/dQ = v + 2kQ. It measures the rate at which total cost changes as quantity increases.</p></div>
-        <div><h3>Break-even</h3><p>At break-even, revenue equals total cost. With rising marginal cost there may be two break-even quantities and profit only between them.</p></div>
-      </div>
-      <div class="challenge"><strong>Try this:</strong> Increase fixed cost. Which curves move? Does marginal cost change? Predict what happens to break-even before moving the input.</div>
-      <p class="footnote">This model treats quantity as continuous for derivatives and break-even roots. The slider uses whole units; a real production decision should also check nearby whole quantities.</p>
     </section>
   </main>
   <footer>Engineering Economy Lab · An interactive teaching project</footer>
