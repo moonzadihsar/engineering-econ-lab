@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore cost, revenue, profit, marginal cost, average cost, and break-even quantities.">
   <title>Understanding Costs & Revenue · Engineering Economy Lab</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script type="module" src="../../app.mjs"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="brand" href="../../">← Engineering Economy Lab</a>
+    <a class="brand" href="./">← Engineering Economy Lab</a>
     <span class="module-tag">Module 01 / Costs & revenue</span>
   </header>
+
   <main>
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">Interactive lab</p>
@@ -27,27 +28,59 @@
 
     <section class="workspace" aria-label="Cost and profit controls">
       <div class="panel controls">
-        <div class="panel-heading"><span class="step">01</span><h2>Set the scenario</h2></div>
+        <div class="panel-heading">
+          <span class="step">01</span>
+          <h2>Set the scenario</h2>
+        </div>
+
         <div class="presets" aria-label="Example scenarios">
           <button type="button" data-preset="linear" class="active">Linear cost</button>
           <button type="button" data-preset="quadratic">Rising marginal cost</button>
           <button type="button" data-preset="loss">No break-even</button>
         </div>
+
         <form id="inputs" novalidate>
-          <label>Fixed cost <span>F · $</span><input name="fixed" type="number" min="0" step="any" value="1000" required></label>
-          <label>Variable cost per unit <span>v · $/unit</span><input name="variable" type="number" min="0" step="any" value="10" required></label>
-          <label>Cost curvature <span>k · $/unit²</span><input name="curvature" type="number" min="0" step="any" value="0" required></label>
+          <label>
+            Fixed cost <span>F · $</span>
+            <input name="fixed" type="number" min="0" step="any" value="1000" required>
+          </label>
+
+          <label>
+            Variable cost per unit <span>v · $/unit</span>
+            <input name="variable" type="number" min="0" step="any" value="10" required>
+          </label>
+
+          <label>
+            Cost curvature <span>k · $/unit²</span>
+            <input name="curvature" type="number" min="0" step="any" value="0" required>
+          </label>
           <p class="field-note">Set k = 0 for a straight cost line. A positive k makes marginal cost rise with output.</p>
-          <label>Selling price per unit <span>p · $/unit</span><input name="price" type="number" min="0" step="any" value="20" required></label>
-          <label>Graph ends at <span>units</span><input name="limit" type="number" min="1" max="100000" step="1" value="300" required></label>
-          <label class="quantity-label" for="quantity">Quantity produced <strong id="quantity-label">100 units</strong></label>
+
+          <label>
+            Selling price per unit <span>p · $/unit</span>
+            <input name="price" type="number" min="0" step="any" value="20" required>
+          </label>
+
+          <label>
+            Graph ends at <span>units</span>
+            <input name="limit" type="number" min="1" max="100000" step="1" value="300" required>
+          </label>
+
+          <label class="quantity-label" for="quantity">
+            Quantity produced <strong id="quantity-label">100 units</strong>
+          </label>
           <input id="quantity" name="quantity" type="range" min="0" max="300" step="1" value="100">
+
           <p class="error" id="input-error" role="alert" hidden></p>
         </form>
       </div>
 
       <div class="panel results" aria-live="polite">
-        <div class="panel-heading"><span class="step">02</span><h2>Read the results</h2></div>
+        <div class="panel-heading">
+          <span class="step">02</span>
+          <h2>Read the results</h2>
+        </div>
+
         <div class="metrics">
           <div class="metric"><span>Total cost</span><strong id="cost-value">—</strong></div>
           <div class="metric"><span>Revenue</span><strong id="revenue-value">—</strong></div>
@@ -56,31 +89,85 @@
           <div class="metric"><span>Marginal cost · MC</span><strong id="marginal-value">—</strong></div>
           <div class="metric"><span>Marginal revenue · MR</span><strong id="mr-value">—</strong></div>
         </div>
-        <div class="finding"><span class="finding-label">Break-even quantity</span><strong id="break-even">—</strong><p id="break-even-note"></p></div>
-        <div class="finding"><span class="finding-label">Profit maximum</span><strong id="peak">—</strong><p id="peak-note"></p></div>
+
+        <div class="finding">
+          <span class="finding-label">Break-even quantity</span>
+          <strong id="break-even">—</strong>
+          <p id="break-even-note"></p>
+        </div>
+
+        <div class="finding">
+          <span class="finding-label">Profit maximum</span>
+          <strong id="peak">—</strong>
+          <p id="peak-note"></p>
+        </div>
       </div>
     </section>
 
     <section class="charts" aria-labelledby="charts-title">
-      <div class="section-heading"><span class="step">03</span><div><h2 id="charts-title">See the relationships</h2><p>Dashed lines mark break-even quantities; dots mark your selected quantity.</p></div></div>
+      <div class="section-heading">
+        <span class="step">03</span>
+        <div>
+          <h2 id="charts-title">See the relationships</h2>
+          <p>Dashed lines mark break-even quantities; dots mark your selected quantity.</p>
+        </div>
+      </div>
+
       <div class="chart-grid">
-        <figure class="panel"><figcaption><strong>Cost & revenue</strong><span><i class="swatch cost"></i> Cost <i class="swatch revenue"></i> Revenue</span></figcaption><div id="total-chart" class="chart" role="img"></div></figure>
-        <figure class="panel"><figcaption><strong>Average & marginal cost</strong><span><i class="swatch average"></i> Average <i class="swatch marginal"></i> Marginal</span></figcaption><div id="unit-chart" class="chart" role="img"></div></figure>
-        <figure class="panel profit-figure"><figcaption><strong>Profit across quantities</strong><span><i class="swatch profit"></i> Profit</span></figcaption><div id="profit-chart" class="chart" role="img"></div></figure>
+        <figure class="panel">
+          <figcaption>
+            <strong>Cost & revenue</strong>
+            <span><i class="swatch cost"></i> Cost <i class="swatch revenue"></i> Revenue</span>
+          </figcaption>
+          <div id="total-chart" class="chart" role="img"></div>
+        </figure>
+
+        <figure class="panel">
+          <figcaption>
+            <strong>Average & marginal cost</strong>
+            <span><i class="swatch average"></i> Average <i class="swatch marginal"></i> Marginal</span>
+          </figcaption>
+          <div id="unit-chart" class="chart" role="img"></div>
+        </figure>
+
+        <figure class="panel profit-figure">
+          <figcaption>
+            <strong>Profit across quantities</strong>
+            <span><i class="swatch profit"></i> Profit</span>
+          </figcaption>
+          <div id="profit-chart" class="chart" role="img"></div>
+        </figure>
       </div>
     </section>
 
     <section class="learn panel" aria-labelledby="learn-title">
-      <div class="section-heading"><span class="step">04</span><h2 id="learn-title">Interpret the picture</h2></div>
-      <div class="learn-grid">
-        <div><h3>Average cost</h3><p>AC(Q) = C(Q)/Q = F/Q + v + kQ. It spreads fixed cost across the units produced. AC is undefined at Q = 0.</p></div>
-        <div><h3>Marginal cost</h3><p>MC(Q) = dC/dQ = v + 2kQ. It measures the rate at which total cost changes as quantity increases.</p></div>
-        <div><h3>Break-even</h3><p>At break-even, revenue equals total cost. With rising marginal cost there may be two break-even quantities and profit only between them.</p></div>
+      <div class="section-heading">
+        <span class="step">04</span>
+        <h2 id="learn-title">Interpret the picture</h2>
       </div>
-      <div class="challenge"><strong>Try this:</strong> Increase fixed cost. Which curves move? Does marginal cost change? Predict what happens to break-even before moving the input.</div>
+
+      <div class="learn-grid">
+        <div>
+          <h3>Average cost</h3>
+          <p>AC(Q) = C(Q)/Q = F/Q + v + kQ. It spreads fixed cost across the units produced. AC is undefined at Q = 0.</p>
+        </div>
+        <div>
+          <h3>Marginal cost</h3>
+          <p>MC(Q) = dC/dQ = v + 2kQ. It measures the rate at which total cost changes as quantity increases.</p>
+        </div>
+        <div>
+          <h3>Break-even</h3>
+          <p>At break-even, revenue equals total cost. With rising marginal cost there may be two break-even quantities and profit only between them.</p>
+        </div>
+      </div>
+
+      <div class="challenge">
+        <strong>Try this:</strong> Increase fixed cost. Which curves move? Does marginal cost change? Predict what happens to break-even before moving the input.
+      </div>
       <p class="footnote">This model treats quantity as continuous for derivatives and break-even roots. The slider uses whole units; a real production decision should also check nearby whole quantities.</p>
     </section>
   </main>
+
   <footer>Engineering Economy Lab · An interactive teaching project</footer>
 </body>
 </html>
