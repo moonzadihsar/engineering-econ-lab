@@ -27,7 +27,9 @@ function inputs() {
 }
 
 function svgChart(element, { limit, series, yMin, yMax, selected, roots = [] }) {
-  const W = 540, H = 270, left = 56, right = 16, top = 16, bottom = 38;
+  const W = element.clientWidth || 540;
+  const H = 270;
+  const left = 56, right = 16, top = 16, bottom = 38;
   const width = W - left - right, height = H - top - bottom;
   const x = (q) => left + (q / limit) * width;
   const y = (n) => top + ((yMax - n) / (yMax - yMin)) * height;
@@ -50,7 +52,7 @@ function svgChart(element, { limit, series, yMin, yMax, selected, roots = [] }) 
     const dot = Number.isFinite(dotValue) ? `<circle cx="${x(selected)}" cy="${y(dotValue)}" r="5" fill="${color}" stroke="white" stroke-width="2"/>` : '';
     return `<path d="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${dot}`;
   }).join('');
-  element.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="#fbfdfb"/>${grid}<line x1="${left}" x2="${left}" y1="${top}" y2="${H-bottom}" stroke="#aabbb1"/><line x1="${left}" x2="${W-right}" y1="${H-bottom}" y2="${H-bottom}" stroke="#aabbb1"/>${zeroLine}${rootLines}${lines}${ticks}<text x="${W-right}" y="${H-1}" text-anchor="end" fill="#677b75" font-size="11">Quantity (units)</text></svg>`;
+  element.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="#fbfdfb"/>${grid}<line x1="${left}" x2="${left}" y1="${top}" y2="${H-bottom}" stroke="#aabbb1"/><line x1="${left}" x2="${W-right}" y1="${H-bottom}" y2="${H-bottom}" stroke="#aabbb1"/>${zeroLine}${rootLines}${lines}${ticks}<text x="${W-right}" y="${H-1}" text-anchor="end" fill="#677b75" font-size="11">Quantity (units)</text></svg>`;
 }
 
 function renderCharts(v, be) {
@@ -118,4 +120,5 @@ document.querySelectorAll('[data-preset]').forEach((button) => button.addEventLi
   document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('active', b === button));
   render();
 }));
+window.addEventListener('resize', render);
 render();
